@@ -1,5 +1,36 @@
 # SESSION LOG — Video Editor Agent
 
+## 2026-12-03 (later) — Editing on the owner's own machine: one 4K take → virtual angles, studio backdrop, hook set
+
+**Why the owner's machine:** uploading 4K takes to a cloud drive took hours. The owner shared a folder over Remote
+Control, and the edit ran there with no upload. That machine had no Xcode tools, Homebrew or ffmpeg. Installed
+without admin rights: `uv` (standalone Python 3.12 venv in the home folder), PyPI `openai-whisper`, `mediapipe`
+and `static-ffmpeg` (static arm64 ffmpeg/ffprobe with libass and videotoolbox). macOS privacy protection blocked
+writes to the Desktop from the remote session, so the media project lives in a home-folder directory.
+
+**Edit:** a 21-minute single take (hooks, two body passes, CTA) plus a screen recording used only as B-roll. A
+58–60 s cut built from the best body pass:
+- five virtual angles cut from the 4K frame;
+- a versus count-up hook, a myth list struck through, and ✓/✕ chips;
+- a proof section on a cut-out set, ending on the real lead dashboard;
+- screenshot-over-own-blur cards from the recording, with client and competitor names blurred;
+- word-highlight captions.
+
+Then a full-video branded-studio background swap, plus five hook variants rendered from the same build script
+(`build.py <ver> <hook>`).
+
+**Bugs caught before delivery:** a 25 fps output from a 30 fps graph (frame-count assert added); a damaged
+cached intermediate reused after a stopped run (full decode check added); and three clipped word endings plus
+one dropped word, found by re-transcribing the render and fixed with envelope-measured cut points. The close-up
+framing made the owner look balding (overhead light on a buzz cut); fixed by cropping the top of the head and
+adding a highlight roll-off.
+
+**Not done:** review canvas (no here.now credentials), so files were revealed in Finder; music bed (no
+ElevenLabs key). A video-matting model download was blocked as unreviewed third-party code; MediaPipe kept.
+
+**Lessons (in video-edit-pipeline, "Single-take multi-angle traps"):** Whisper edge times, the ffmpeg fps trap,
+cached-intermediate decode checks, tight-crop talent check, background swap recipe, hook-variant structure.
+
 ## 2026-12-03 — First live run on a new machine: setup, two ad cuts, a style clone
 
 **Setup:** `check-setup.sh` failed only on missing local context; `setup.sh --no-install` created `.env` and

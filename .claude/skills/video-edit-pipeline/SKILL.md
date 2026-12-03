@@ -224,6 +224,40 @@ Three intake/compose traps (2026-12-03, selfie takes + a text-behind-speaker sty
   put that lockup in front over the hair/cap (never over the face). The rule is that the word must
   stay readable.
 
+Single-take "multi-angle" traps (2026-12-03, one long 4K take cut into virtual angles, a full
+background swap and hook variants):
+
+- **Whisper word times are wrong in both directions at the edges.** A sentence-final word's `end`
+  often runs on into the pause, which leaves dead air. A soft ending ("team", "-ing") can end early,
+  and gating it at a fixed dB clips it. Once a word after a long pause was placed a full second
+  early. Set each cut from the RMS envelope (20 ms hops, gate about 10 dB above the room floor).
+  Split lines at internal pauses longer than about 0.35 s and keep about 0.16 s of each. Then
+  **re-transcribe the rendered file** and diff it against the intended script. That is the check
+  that catches clipped words, and it is a different tool from the one that cut them.
+- **ffmpeg can silently re-time a filtergraph output to 25 fps.** Per-input `fps=30` chains were
+  concatenated and the encoder still wrote 25 fps, so a 56 s cut came out with 1411 frames. A
+  per-frame compositor that reads frames in order then drifts out of sync with the audio. Put
+  `fps` after the concat and `-r` on the output, then assert the frame count of every intermediate.
+- **Never let a cache check reuse an intermediate that a stopped run was writing.** "Skip pass 1
+  if the file exists" reused a file damaged by a stopped run, and the damage only showed up as
+  decode errors in the final. Decode each cached intermediate end to end (`-f null -`) before
+  reusing it.
+- **Virtual angles: check how the talent looks in the tight crop.** A 4K take gives wide, medium,
+  close and left/right-offset framings without new footage, but tight crops magnify what the wide
+  hides. Overhead light on very short hair read as balding at 1.9×. Frame close-ups so the top of
+  the head leaves the frame (eyes about a third of the way down) and roll off the highlights. On
+  close-ups the loud-register text cannot go above the head, so put it at chest height or give the
+  lockup line a wider angle. Recommend front, face-height light for the next shoot.
+- **A full-video background swap is affordable with the person segmenter already in use.** Segment
+  every frame, smooth the mask over time (about 0.55 new / 0.45 previous) **reset at every cut**,
+  feather about 2 px, and composite onto one static brand backdrop. Text-behind-speaker then uses
+  the same mask. It costs about 0.2 s per 1080×1920 frame on a laptop CPU, so say how long the
+  render will take before starting a batch of variants. A video-matting model gives better hair
+  edges, but it is third-party code to download and run, so get the user's approval for it first.
+- **Hook variants from the same take:** prepend each hook to the same body, or, when a hook
+  restates the body's opener, replace the opener. Open each hook on a different virtual angle from
+  the body's first shot so the join doesn't look like a jump cut. Name each file after its hook.
+
 ## Stage 5 — Deliver
 
 Invoke **video-review-canvas** to publish the video to a here.now review page
