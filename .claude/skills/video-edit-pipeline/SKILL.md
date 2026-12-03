@@ -257,6 +257,17 @@ background swap and hook variants):
 - **Hook variants from the same take:** prepend each hook to the same body, or, when a hook
   restates the body's opener, replace the opener. Open each hook on a different virtual angle from
   the body's first shot so the join doesn't look like a jump cut. Name each file after its hook.
+- **Measure the white balance in the source; don't trust how it looks to you.** Warm room light
+  plus a warm, orange-accented brand backdrop read as "very orange" to the reviewer. Sample cheek
+  pixels: R/G around 1.37 and B/G around 0.77 means a tungsten cast. Neutralise it in the grade
+  (pull R down and push B up with `colorchannelmixer`, roll off the highlight curve, add a light
+  `unsharp`), then measure the render again. Tone down warm accents in the backdrop as well.
+- **A count-up must land before its line is cut.** When a spoken number ends a segment, check that
+  the cut lies after the last voiced frame of that number. Whisper's `end` cut "$177,900" short.
+  Time the count-up so it reaches the final value as the word finishes, and hold it to the cut.
+  Verify with the re-transcription plus a frame grab at the cut.
+- **Long renders on the user's own laptop:** wrap them in `caffeinate -i` (macOS), because a
+  sleeping Mac pauses a background render. Run at most about three at once.
 
 ## Stage 5 — Deliver
 

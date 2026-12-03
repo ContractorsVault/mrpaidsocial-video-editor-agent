@@ -31,6 +31,13 @@ ElevenLabs key). A video-matting model download was blocked as unreviewed third-
 **Lessons (in video-edit-pipeline, "Single-take multi-angle traps"):** Whisper edge times, the ffmpeg fps trap,
 cached-intermediate decode checks, tight-crop talent check, background swap recipe, hook-variant structure.
 
+**Revision (v3):** the reviewer liked the cuts and flagged two things. (1) "Very orange": measured a tungsten cast
+(cheek R/G 1.37, B/G 0.77). Neutralised it in the grade, sharpened, and toned down the orange bokeh (now R/G 1.25,
+B/G 0.88). (2) The revenue line was cut before "$177,900" finished: whisper's end time was ~0.4 s early. Moved the
+cut to the voiced end and timed the count-up to land on the word and hold. Checked by re-transcription and a frame
+grab. All variants were re-rendered as v3 alongside the v2 files. Lessons added to the same skill section: white
+balance, count-up landing, and `caffeinate` for laptop renders.
+
 ## 2026-12-03 — First live run on a new machine: setup, two ad cuts, a style clone
 
 **Setup:** `check-setup.sh` failed only on missing local context; `setup.sh --no-install` created `.env` and
