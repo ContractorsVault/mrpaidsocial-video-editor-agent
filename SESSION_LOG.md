@@ -1,5 +1,30 @@
 # SESSION LOG — Video Editor Agent
 
+## 2026-12-03 — First live run on a new machine: setup, two ad cuts, a style clone
+
+**Setup:** `check-setup.sh` failed only on missing local context; `setup.sh --no-install` created `.env` and
+`MASTER_CONTEXT.md`, filled in through Q&A plus the brand's own site (palette tokens, fonts, logo, stated stats).
+Cloud-session network allowlist grew per real need: the brand site, Drive download hosts, the Whisper model host,
+and the MediaPipe model host. Whisper (pip) and MediaPipe segmentation (pip + `libegl1`) installed on demand.
+
+**Edit 1 (thin footage):** two short phone takes of a landing page on a laptop, about 10 s of usable speech. A 12.5 s
+ffmpeg/ASS cut was technically clean but weak; told the reviewer so plainly and wrote a script for a real shoot.
+
+**Edit 2 (style clone):** two reference reels → `reel-style-clone` evidence (cuts, 2 fps sheets, spectrograms) →
+a guide built on a two-register caption system (quiet chest captions; loud serif-italic lockups behind the
+speaker's head via a person mask), stat glow, chips, a once-per-video collage flash, screenshot-over-own-blur
+B-roll. Built with an ffmpeg pass plus a Python per-frame compositor (no HyperFrames). Copy edited to the brand's
+no-claims/no-guarantee rule: guarantee, "immediately" and "really good results" lines were cut.
+
+**Bugs the frame sheets caught:** an output-wide fade-in blacked out the whole VO section; captions overflowed
+the frame width; lockups hidden behind the head in takes framed higher. All fixed, re-rendered, re-tiled.
+
+**Not done:** review canvas (no here.now credentials in the cloud session; delivered as files instead); music
+(no ElevenLabs key; whoosh/pop SFX synthesized with ffmpeg at no cost).
+
+**Lessons (in video-edit-pipeline):** mirrored front-camera takes; ffmpeg fade-in blacks earlier frames;
+text-behind-speaker height must be checked per take.
+
 ## 2026-11-12 — New skill: pre-shoot-edit (the split-screen edit built before filming)
 
 **Goal:** turn a real pre-shoot build into a skill: a split-screen reel whose B-roll, panel graphics, captions,

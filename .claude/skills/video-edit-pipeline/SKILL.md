@@ -210,6 +210,20 @@ Three render-time traps (2026-09-28, an organic reel from an HDR phone):
   540 px viewport with device scale 2 (same output size, double the text) and crop cards to the one
   sentence that carries the beat.
 
+Three intake/compose traps (2026-12-03, selfie takes + a text-behind-speaker style clone):
+
+- **Front-camera takes are often mirrored.** Read any text in frame (a hoodie print, a cap logo, a
+  sign) on the contact sheet before cutting; if it reads backwards, `hflip` every take from that
+  camera and confirm the text reads correctly in the render.
+- **An ffmpeg `fade=t=in:st=X` blacks out every frame BEFORE X.** Putting an end-card fade-in on the
+  whole output turned the entire voiceover section black while the end card looked fine. Fade the
+  card's own stream before the concat, then tile frames across the full timeline, not just the card.
+- **Text behind the speaker: the head height changes from take to take.** A lockup height that
+  clears the head in one take is half hidden in the next (different camera tilt, punch-in). Check
+  each segment's frame separately; when the head still covers the middle letters, raise the text or
+  put that lockup in front over the hair/cap (never over the face). The rule is that the word must
+  stay readable.
+
 ## Stage 5 — Deliver
 
 Invoke **video-review-canvas** to publish the video to a here.now review page
