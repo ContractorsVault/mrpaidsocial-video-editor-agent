@@ -1,5 +1,30 @@
 # SESSION LOG — Video Editor Agent
 
+## 2026-12-04 — Retouch pass, then a plain talking-head case study with two CTA endings
+
+**Retouch (previous ad, v4):** the owner asked to look better without looking AI. The first pass
+(skin smoothing plus brightening of every dark pixel) flattened forehead texture and softened the
+beard. It was rejected on the before/after sheet. The kept version uses frequency separation (only
+the mid-range tones evened out, pore and stubble detail added back), lifts only broad shadows,
+evens redness in the colour channels only, adds a soft key light, and warms skin slightly. A
+detail measurement on the face read the same before and after, confirmed at full pixel size.
+
+**New edit:** seven phone clips (three talking-head, four handheld recordings of the laptop
+screen), plus a second CTA take added mid-edit. The result is one shared body with two endings,
+about 2:35 and 2:19. Leading "and/so/but", one "uh", a repeated sentence, a doubled "need to", a
+cough and long pauses were removed. The money-back line and "31 quotable leads" were kept as
+spoken, at the owner's direction. Client and competitor names, an address and an account URL
+were blurred with screen-locked tracking.
+
+**Caught before delivery:** blur boxes that stopped at the frame edge leaked text during pans.
+Leftover "and"s and two clipped words were found by re-transcribing with a larger model. The
+limiter's auto-level option was pushing peaks to −0.7 dBFS. Captions drawn word by word inside a
+pill sized for the whole phrase looked lopsided, so the whole phrase now shows with the spoken
+word highlighted.
+
+**Lessons (video-edit-pipeline, "Single-take traps"):** a verified cut point for fused filler
+words; screen-locked blur with boxes extended past the frame edge.
+
 ## 2026-12-03 (later) — Editing on the owner's own machine: one 4K take → virtual angles, studio backdrop, hook set
 
 **Why the owner's machine:** uploading 4K takes to a cloud drive took hours. The owner shared a folder over Remote

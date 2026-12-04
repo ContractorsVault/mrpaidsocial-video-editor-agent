@@ -266,6 +266,20 @@ background swap and hook variants):
   the cut lies after the last voiced frame of that number. Whisper's `end` cut "$177,900" short.
   Time the count-up so it reaches the final value as the word finishes, and hold it to the cut.
   Verify with the re-transcription plus a frame grab at the cut.
+- **Cutting a fused "and / so / but" off the front of a sentence:** Whisper gives the dropped word
+  and the kept word nearly the same start time, so a cut placed at that time either keeps the
+  "and" or clips the next word. Take the dips in the audio level inside a ±0.4 s window as
+  candidate cut points. Transcribe about 1.5 s after each one and keep the earliest whose first
+  word is the target. Recheck the winner with a larger model, which hears leftover fragments the
+  small model misses. If no candidate works (as in "and we were", with no gap at all), keep the
+  word. Never clip the next one. A burst of sound that matches no word (a cough, a mumble) is its
+  own piece: drop any piece with no words in it.
+- **Private info on a handheld phone recording of a screen:** draw the blur boxes on a few
+  reference frames. Lock them to the screen by matching each frame to its nearest reference frame
+  (ORB features plus a RANSAC homography, no drift). Use optical flow when that match is weak.
+  **Extend each box well past the frame edge:** as the camera pans, names that were off-frame
+  slide in, and a box that stops at the edge leaks them. Check the first frames and every pan at
+  full size, not on a thumbnail sheet.
 - **Long renders on the user's own laptop:** wrap them in `caffeinate -i` (macOS), because a
   sleeping Mac pauses a background render. Run at most about three at once.
 
