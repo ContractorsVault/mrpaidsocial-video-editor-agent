@@ -290,6 +290,26 @@ Invoke **video-review-canvas** to publish the video to a here.now review page
 **LEAD with the canvas URL** — first line of the reply, before any summary of
 what was done. Reviewers click the link; they do not read the recap first.
 
+- **Ship an upload copy next to the master.** A CRF-17 master cut from 4K phone footage runs
+  about 15 Mbps (close to 300 MB for 2.5 minutes), which makes uploads painful, and the
+  platforms re-encode to a few Mbps anyway. Export
+  `-c:v libx264 -preset slow -crf 21 -maxrate 6M -bufsize 12M -c:a aac -b:a 160k
+  -movflags +faststart` into `upload/<name>_upload.mp4`. That cuts the size to about 40% of
+  the master; check it by SSIM (about 0.985 or better) and a 1:1 crop of a face frame and a
+  screen-text frame. Keep the master for re-edits.
+- **The first frame is the thumbnail.** Make it a designed cover, built from real numbers in
+  the edit: the face, a headline, one proof visual, and an offer pill. Keep it inside the 4:5
+  and 3:4 grid crops (y about 300–1630 on a 1080x1920 frame). Hold it about 2.5 s while the
+  speaker starts talking, then fade it out; captions wait until it has gone. Also save it as a
+  PNG for the platform's cover field, and check that frame 0 itself has no stray hand or
+  blink.
+- **"Show them the funnel" variants** work as a split screen: the screen recording on top,
+  the speaker underneath, and captions on the seam. Key each beat to source-word times, so it
+  survives the jump cuts. Add a numbered step chip each time a new step is said, and a box
+  that pops onto the exact element as it is named. Leave a chip off when it would cover the
+  element being highlighted. Blur any real third-party listings, such as search
+  autocomplete, every time they are on screen.
+
 ## Stage 6 — Revision rounds
 
 When the reviewer leaves notes (or the user relays them):

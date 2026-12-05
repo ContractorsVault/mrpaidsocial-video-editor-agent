@@ -696,3 +696,10 @@ five skill validations. Rechecked whitespace and public-repository hygiene befor
 committing. Media, credentials, local review storage and personal configuration
 remain ignored. No architecture or implementation changes were needed for this
 publication step.
+
+## 2026-12-05 — Cover frame, funnel walkthrough ending, upload-size exports
+
+- Added a designed opening cover to a talking-head case study: headline, proof map, us-vs-them stat, offer pill. It holds about 2.6 s, then fades, and captions wait for it.
+- Built a third CTA ending as a split screen: landing page and sample report on top, speaker below. Step chips and pop-in highlights are keyed to source words, and the search-autocomplete listings are blurred.
+- Deliverables were about 15 Mbps, which made uploads painful. Added an `upload/` export (CRF 21, max 6 Mbps, SSIM 0.985) at about 40% of the size.
+- Skill touched: video-edit-pipeline (Stage 5: upload copy, cover frame, funnel split-screen).
