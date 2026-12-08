@@ -101,6 +101,10 @@ the shared footage catalog. These receipts add no user approval gates.
      new intermediate approvals when the user requested a finished first cut.
    - **one long recording of many hooks/takes** → **hook-splitter**; an approved body
      that needs many openers → **hook-variations** (Stage 6b).
+   - a **script bank (hooks × bodies × CTAs) read into rough recording sessions** with
+     retakes between lines → [script-bank ads](references/script-bank-ads.md): pull
+     sources in the cloud, choose takes from word timings, re-transcribe the assembled
+     audio before rendering, and swap the room for a backdrop if asked.
    - **AI-actor / generated footage that sounds sterile** → **ai-audio-sound-design**
      (audio-only; the picture is untouched).
    - an **uncut take carrying stacked image overlays** (nothing is cut; a title

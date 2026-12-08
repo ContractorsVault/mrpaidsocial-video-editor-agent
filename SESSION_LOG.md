@@ -703,3 +703,12 @@ publication step.
 - Built a third CTA ending as a split screen: landing page and sample report on top, speaker below. Step chips and pop-in highlights are keyed to source words, and the search-autocomplete listings are blurred.
 - Deliverables were about 15 Mbps, which made uploads painful. Added an `upload/` export (CRF 21, max 6 Mbps, SSIM 0.985) at about 40% of the size.
 - Skill touched: video-edit-pipeline (Stage 5: upload copy, cover frame, funnel split-screen).
+
+## 2026-12-08 — Script-bank ad batch built entirely in the cloud
+
+- The speaker read a full script bank (about 40 hooks, 3 bodies, 4 CTAs) into a recording platform in three rough sessions with retakes. Full-quality exports were pulled through the platform connector straight into the cloud session, so nothing was stored on, or rendered by, the user's laptop.
+- The speaker disliked the room and the framing. Replaced the background with a brand navy studio: a segmentation mask plus a clean-plate difference matte, gated by plate confidence and smoothed over time. Framing was normalised per recording.
+- Takes were chosen from word timings. Each piece's assembled audio was re-transcribed before any picture was rendered, which caught a merged false start, a cut claim that crept back, and a stray word. Same-breath cut points were found by sweeping the cut and re-transcribing.
+- The landing-page cutaways blur live autocomplete results. That search box returns real businesses and has no demo mode.
+- Out-of-memory kill: holding a cutaway's full-frame float layers in a list (about 2.4 GB each, times 3 workers). Fixed by generating them lazily.
+- Skill touched: video-edit-pipeline (new lane plus references/script-bank-ads.md).

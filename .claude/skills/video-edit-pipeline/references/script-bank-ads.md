@@ -1,0 +1,77 @@
+# Script-bank ads: hooks × bodies × CTAs from rough recordings
+
+The shape: a written script bank (many hooks, a few bodies, a few CTAs, a naming scheme such as
+`<OFFER>_H12_BA_C1`) read into a recording platform in long rough sessions, with retakes, false
+starts and "all right, 53 again" between lines. The deliverable is one finished ad per hook.
+
+## Pull sources in the cloud, not on the user's machine
+
+- When the recordings live on a recording platform with an export API or connector, render
+  and download there (full-quality export of each recording's full-length edit, signed URL,
+  `curl` into the session scratchpad). A review link usually serves only a low-bitrate
+  preview; don't build from it.
+- Laptops sleep mid-render. Do all decoding, matting and encoding in the cloud session and
+  send only finished files to the user's machine.
+- Probe every export. Sessions recorded at 720p come back upscaled to 1080p: same pixel size,
+  softer picture. Plan the zoom around the real resolution.
+
+## Build every piece from word timings, then prove it by ear-proxy
+
+1. Transcribe each recording once with word timestamps (`whisper small.en`,
+   `word_timestamps=True`, `condition_on_previous_text=False` so retakes are not merged).
+   Read the transcript against the script, line by line, and choose the cleanest take of
+   each sentence. The script is the target; the take is what was actually said.
+2. Snap each kept range onto the real speech onset and offset from a 10 ms RMS envelope, and
+   shorten silences inside a range to about 0.1 s each side. Whisper's word starts drift by a
+   few hundred ms, and a long "word" often has a pause folded into it.
+3. **Assemble each piece's audio alone and re-transcribe it** before rendering any picture.
+   Read that transcript for leaks: a false start whisper merged into the next take, a cut
+   phrase that crept back because an edge was extended, a stray word before a restart.
+4. Where a cut falls between two words in one breath, the envelope cannot see the boundary.
+   Sweep the cut point (four or five 0.1–0.2 s offsets), transcribe each candidate, and pin
+   the edge that ends cleanly. Pinned edges skip the snap.
+5. Cut lines that break the brief's guardrails even when they are in the take (a ranking or
+   results promise, a cost-saving claim). Removing a phrase mid-sentence is fine if the
+   sweep shows a clean boundary.
+
+This is how the edit "hears". Say so to the user: the transcript, the envelope and the
+re-transcription find stumbles, repeats and dead air. Delivery tone is the gap; an L3 watch
+and listen pass (video-qa, needs `GEMINI_API_KEY`) narrows it.
+
+## Replacing a room behind a static camera
+
+When the speaker dislikes the room and the camera never moves, a branded backdrop beats any
+crop:
+
+- MediaPipe `selfie_multiclass_256x256` gives the rough person region. On its own its edges
+  halo against a bright wall.
+- Build a **clean plate** of the empty room: the per-pixel median of background-only samples
+  (person region dilated out) at half resolution. Sample within about ±2 minutes of the
+  segment you render. Over a long session the chair and props move, and a whole-session
+  plate pulls them back in.
+- Edge alpha comes from the difference against the plate, gated by the segmenter's soft
+  mask so nothing far from the person survives. Fall back to the segmenter where the plate
+  is dark (a TV behind a black cap) or where the plate never saw the wall: keep a
+  per-pixel sample count and trust the difference only where it is high.
+- Remove spill by unmixing each edge pixel against the plate; skip that where the plate was a
+  guess. Smooth the mask over time (an EMA on the raw mask and on the final alpha) so edges do
+  not shimmer.
+- Normalise framing per recording: measure the cap or head top and the face centre from the
+  mask, then scale and offset so the head lands at the same output y and the chest reaches
+  the bottom edge.
+- Check stills at full size, cropped on the ears, shoulders and hands. Halos and stray
+  patches of room hide at 540 px.
+
+## Shape of the render
+
+- Render each reusable piece once (body, bridge, CTA, each hook) as silent mezzanine video
+  (CRF 16) plus a WAV from the same EDL, sharing one frame grid (`round(dur × fps)` per clip).
+  The final step concatenates pieces per ad, runs two-pass loudnorm (-14 LUFS, -1.5 dBTP)
+  and encodes the upload copy once.
+- Full-screen website cutaways also hide body jump cuts. Anchor each one to a source word
+  time and map it through the EDL. An anchor that falls in a trimmed gap moves to the next
+  kept clip.
+- Blur live third-party data in captures. A search box that autocompletes real businesses
+  has no demo mode, so blur the suggestion list and never submit the form.
+- Memory: a full-frame float RGBA layer at 1080×1920 is 33 MB. Generate cutaway frames
+  lazily; a list of 70 per cutaway, times three workers, kills the session.
