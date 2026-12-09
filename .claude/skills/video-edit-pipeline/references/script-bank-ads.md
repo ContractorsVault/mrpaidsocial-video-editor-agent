@@ -75,3 +75,15 @@ crop:
   has no demo mode, so blur the suggestion list and never submit the form.
 - Memory: a full-frame float RGBA layer at 1080×1920 is 33 MB. Generate cutaway frames
   lazily; a list of 70 per cutaway, times three workers, kills the session.
+
+## Delivering a batch for review
+
+- Put the batch in a cloud folder per batch, alongside a "read first" notes doc. The doc lists
+  each file's hook, body and CTA, what was cut and why, and the lines trimming can't fix,
+  which are re-record candidates. Don't silently stitch around a bad read; flag it.
+- The Drive connector caps an upload at about 7 MB. Upload a two-pass 540×960 review copy
+  (bitrate = 6.4 MB × 8 / duration, minus 64 kbps for audio) and hand over the full-quality
+  upload files directly.
+- Give every scene type a turn: full-frame speaker on the hook, split screens (graphic on top
+  with the speaker below) on the body's claims and numbers, and full-screen site moments on the
+  scan and the CTA. A single backdrop for 90 s reads as monotone, even when it's clean.
