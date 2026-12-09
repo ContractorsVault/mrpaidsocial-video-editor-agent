@@ -712,3 +712,11 @@ publication step.
 - The landing-page cutaways blur live autocomplete results. That search box returns real businesses and has no demo mode.
 - Out-of-memory kill: holding a cutaway's full-frame float layers in a list (about 2.4 GB each, times 3 workers). Fixed by generating them lazily.
 - Skill touched: video-edit-pipeline (new lane plus references/script-bank-ads.md).
+
+## 2026-12-09 — Offer changed after the shoot; recut, re-matted, new landing-page B-roll
+
+- The offer changed the day after filming: the card on file, $1 hold and day-31 billing were dropped, and the review call moved from day 21 to day 30. Re-read every kept line against the new offer-facts table and cut the lines that contradict it. Re-checked the live landing page too, which had also changed (the scan became a pick → 5 questions → book flow). Terms the speaker never said ("no card, keep every fix") went on a graphic, never into captions. Every piece was re-transcribed after the recut.
+- The reviewer called yesterday's background removal bad. Robust Video Matting (free and local, run with the user's OK) with an alpha choke fixed the cap, ear and shoulder halos. The old segmenter-plus-plate matte is kept as a fallback.
+- An AI office backdrop test failed review. A dark amber room behind brightly lit footage forced a yellow grade on the speaker. Lesson: match the backdrop to the footage's light, and mock the real framing before choosing one. Tight framing on close-to-lens footage was what made the speaker feel they "looked bad", more than the backdrop.
+- A recording exported before the platform finished processing came back as black video with silent audio. Re-exported from a new edit once the platform's transcript existed.
+- Skill touched: video-edit-pipeline (references/script-bank-ads.md: offer-change recut, matting-model-first, backdrop/light matching, export readiness).

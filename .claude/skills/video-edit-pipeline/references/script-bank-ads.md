@@ -14,6 +14,11 @@ starts and "all right, 53 again" between lines. The deliverable is one finished 
   send only finished files to the user's machine.
 - Probe every export. Sessions recorded at 720p come back upscaled to 1080p: same pixel size,
   softer picture. Plan the zoom around the real resolution.
+- Don't export a recording that is still processing. An edit made before the platform finished
+  ingesting the tracks exports as black video with silent audio, at full length and a
+  plausible file size of a few MB. Wait until the platform's own transcript or auto-clips
+  exist, then make a **new** edit from the recording and export that. Check every
+  download's brightness and loudness before using it.
 
 ## Build every piece from word timings, then prove it by ear-proxy
 
@@ -38,10 +43,54 @@ This is how the edit "hears". Say so to the user: the transcript, the envelope a
 re-transcription find stumbles, repeats and dead air. Delivery tone is the gap; an L3 watch
 and listen pass (video-qa, needs `GEMINI_API_KEY`) narrows it.
 
+## When the offer changes after the shoot
+
+Recordings outlive offers. When the brief changes (a card requirement dropped, a different
+review-call day, a scan replaced by a booking flow):
+
+- Re-read every kept line against the new brief's offer-facts table, and cut each line the
+  new terms contradict. Then read the live landing page, which can differ from the brief.
+  Build the B-roll from the page the ad actually sends people to.
+- Cutting a whole sentence leaves a seam. Re-read the sentence before and after it: "Then
+  pick…" after a removed step needs "Then" trimmed off, and sometimes a better clause from
+  the same take bridges the gap.
+- A term the speaker never said (no card, keep every fix) goes on a graphic over the
+  nearest line it fits. Never caption words that weren't spoken.
+- Graphics carry the old offer too: calendars, hold or fee panels, day markers. Search the
+  graphics code for every old term, not just the transcript.
+- Re-transcribe every piece after the recut, and say which hooks or bodies no longer exist
+  in a usable form.
+
 ## Replacing a room behind a static camera
 
 When the speaker dislikes the room and the camera never moves, a branded backdrop beats any
-crop:
+crop.
+
+**Use a video-matting model first.** Robust Video Matting (resnet50 weights from its GitHub
+release; needs torch and torchvision, runs on CPU at about 0.4 s per 1080p frame) beat the
+segmenter-plus-plate hybrid below on every edge a reviewer complained about: cap brim, ears,
+beard, shoulders. What made it clean:
+
+- Keep one recurrent instance per source recording across all clips of a piece, and settle
+  it by running the first frame about six times before rendering.
+- Use `downsample_ratio` 0.4 for 1080p. Then choke the alpha, `clip((a − 0.2) / 0.75)` plus a
+  1 px erode. Without the choke, its soft rim glows light grey against a dark backdrop.
+- Use the model's foreground colours on edge pixels and the source pixels where alpha is
+  about 1.
+- It is outside code fetched from the internet. Get the user's OK before running it.
+
+**Pick a backdrop that matches the footage's light; don't recolour the person to match the
+backdrop.**
+- Bright, even, neutral room light on a dark amber room looks pasted. Grading the face warm
+  and dark to fit turns the skin yellow, and the reviewer will see it at once.
+- A navy gradient with a soft glow, or a bright daylight room, needs no grade.
+- Mock the speaker on each candidate before anyone falls for a backdrop: one matted frame per
+  option, at the real framing.
+- Framing changes how the speaker feels about the take more than the backdrop does. A tight
+  crop of close-to-lens footage shows every pore and the lens distortion. Head-and-shoulders
+  framing, exposure pulled down a little and some contrast reads as "how I looked yesterday".
+
+The older hybrid, for when no matting model can run:
 
 - MediaPipe `selfie_multiclass_256x256` gives the rough person region. On its own its edges
   halo against a bright wall.
