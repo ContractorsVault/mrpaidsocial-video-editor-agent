@@ -125,6 +125,42 @@ The older hybrid, for when no matting model can run:
 - Memory: a full-frame float RGBA layer at 1080×1920 is 33 MB. Generate cutaway frames
   lazily; a list of 70 per cutaway, times three workers, kills the session.
 
+## Reading off a script: look-downs, tight gaps, the space above the head
+
+A speaker reading a script bank tips their **head** down at the end of almost every line to
+read the next one. Their eyes mostly don't move, so an eye-gaze blendshape misses it and head
+pitch catches it. Reviewers notice it at every cut.
+
+- Measure head pitch per frame (a face-landmark transform matrix, 12 fps is enough) relative to
+  the speaker's own median pose. Flag ≥ about 6° down for 4+ frames. Verify the threshold on a
+  contact sheet of frames around the cuts before trusting it.
+- For each kept clip:
+  - **Silent** look-down at the head or tail: cut it.
+  - Look-down **under speech**, ≤ 0.3 s: hold the last head-up frame while the audio finishes.
+  - Longer look-downs: cover them with a full-screen visual for at least 1 s, merging covers
+    less than 0.8 s apart. Audio is never cut to hide a look.
+- A cover must tell the same part of the story as the line under it, never a random
+  rotation.
+  - If a split graphic is already running, that graphic takes over the whole screen.
+  - Otherwise, map the words said to the matching visual. For example, "contract" → the
+    no-card/no-contract card, "per location" → the price card, "lead sites" → the cost-per-job
+    build, "AI/Google trust" → the referral graphic, "photos/profile" → the page's what-we-fix
+    section.
+- If covers exceed roughly a quarter of a piece, schedule a re-record rather than papering
+  over it.
+- Trim inter-word gaps longer than 0.2 s down to about 0.07 s of air on each side.
+- Keep the speaker the same size and position all the way through. Use the empty band above
+  the head every second:
+  - the hook text during the hook;
+  - an offer headline by default;
+  - during examples, the split graphic cropped to its content, fitted above the cap and
+    fading into the backdrop behind it, instead of shrinking the speaker into a bottom half.
+- When the only CTA take ends on a dead offer ("…and run your scan"), don't end on a
+  truncated "Tap below". Search all takes for another complete CTA sentence that is still
+  true of the current funnel, in the same look, and check its head pitch.
+- Two renderers in parallel on a 4-core box fight over torch threads and run about 6× slower
+  than one at a time.
+
 ## Delivering a batch for review
 
 - Put the batch in a cloud folder per batch, alongside a "read first" notes doc. The doc lists

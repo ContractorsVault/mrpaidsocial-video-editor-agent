@@ -720,3 +720,11 @@ publication step.
 - An AI office backdrop test failed review. A dark amber room behind brightly lit footage forced a yellow grade on the speaker. Lesson: match the backdrop to the footage's light, and mock the real framing before choosing one. Tight framing on close-to-lens footage was what made the speaker feel they "looked bad", more than the backdrop.
 - A recording exported before the platform finished processing came back as black video with silent audio. Re-exported from a new edit once the platform's transcript existed.
 - Skill touched: video-edit-pipeline (references/script-bank-ads.md: offer-change recut, matting-model-first, backdrop/light matching, export readiness).
+
+## 2026-12-10 — Look-downs cut, the space above the head used, a CTA that ends on a full line
+
+- The reviewer saw a look-down at nearly every cut of a script-bank ad. Diagnosis: head pitch, not eye gaze, at the end of each line. Measured head pitch per frame. Silent dips are cut; dips under speech get a short frame hold (≤ 0.3 s) or a 1 s+ cover chosen from what's being said (a live split graphic takes over full screen, otherwise keyword → matching card). Gaps over 0.2 s are trimmed. No piece needed more than 14% cover, so nothing was flagged for a re-record.
+- Layout: the speaker stays full size throughout. The empty band above the head carries the hook text, then an offer headline, then example graphics cropped to their content and placed behind the cap. This replaces the shrinking top/bottom split.
+- The only CTA take ended on the dead offer, so v3 ended on a truncated "Tap below". Replaced it with a complete CTA sentence from another take that matches the current funnel.
+- Running two renders in parallel cost about 6× in speed (thread contention), and one batch hit the background time limit. Pieces now render sequentially.
+- Skill touched: video-edit-pipeline (references/script-bank-ads.md: new section on reading off a script).
