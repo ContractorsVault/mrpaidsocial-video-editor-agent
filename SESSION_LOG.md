@@ -746,3 +746,9 @@ publication step.
   - Gentle audio polish plus a room-tone bed, after diagnosing the "phone-like" sound as recording-time noise suppression.
   - All 34 rebuilt and verified (durations, −14.1 to −14.8 LUFS, TP ≤ −1.4).
   - Skill touched: video-edit-pipeline (references/script-bank-ads.md).
+
+### 2026-12-11 — script-bank ads: lead-in throat clear, social exports
+- Reviewer heard a throat clear at ~16 s. It was a shared handheld body's lead-in (burst, then silence before the first word). The listening triage had dismissed it as a word tail. Moved and pinned the start; rebuilt all ads that use that body.
+- Delivered HEVC social exports (2-pass, ~6.7 MB, hvc1, faststart) into a test-first folder and a next-wave folder.
+- Lesson (in the skill): scan piece edges separately for burst + silence; never dismiss a non-word flag without listening.
+- Skill touched: video-edit-pipeline (references/script-bank-ads.md).

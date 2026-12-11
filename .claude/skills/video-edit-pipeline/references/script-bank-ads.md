@@ -48,8 +48,11 @@ starts and "all right, 53 again" between lines. The deliverable is one finished 
 7. **Run the listening pass on every piece, flagging:** repeated words (DUP); repeated
    3-grams; fillers; inter-word gaps; and **non-word energy**, meaning loud 20 ms frames no
    word covers (throat clears, restarts bleeding in). Map each flag back to its source second
-   before judging it. A flag that touches the previous word's end is that word's tail, not a
-   noise.
+   before judging it. A flag that touches the previous word's end is *usually* that word's
+   tail, but listen before dismissing it. **Scan every piece's first and last ~0.8 s
+   separately:** a burst followed by silence before the first word is a throat clear or breath
+   the range start swept in. Pin the start just after it. A throat clear in a shared body
+   repeats in every ad built on that body, so reviewers find it fast.
 8. **Tighten splices on true silence, not word gaps.** Cut only where at least 120 ms sits
    well below speech level. A shallow dip inside a word ("Un|fortunately" became "Matt,
    fortunately") is not a pause. Then run one join pass over the whole piece: drop near-silent
