@@ -115,8 +115,10 @@ The older hybrid, for when no matting model can run:
 
 - Render each reusable piece once (body, bridge, CTA, each hook) as silent mezzanine video
   (CRF 16) plus a WAV from the same EDL, sharing one frame grid (`round(dur × fps)` per clip).
-  The final step concatenates pieces per ad, runs two-pass loudnorm (-14 LUFS, -1.5 dBTP)
-  and encodes the upload copy once.
+  The final step concatenates pieces per ad, runs two-pass loudnorm (-14 LUFS) and encodes
+  the upload copy once. Set loudnorm's ceiling to -2.0 dBTP to deliver at or under
+  -1.5 dBTP: the AAC encode overshoots by ~0.3 dB, so a -1.5 ceiling measures -1.2 to -1.4
+  in the delivered file. Measure the delivered MP4, not the WAV.
 - Full-screen website cutaways also hide body jump cuts. Anchor each one to a source word
   time and map it through the EDL. An anchor that falls in a trimmed gap moves to the next
   kept clip.
@@ -172,3 +174,55 @@ pitch catches it. Reviewers notice it at every cut.
 - Give every scene type a turn: full-frame speaker on the hook, split screens (graphic on top
   with the speaker below) on the body's claims and numbers, and full-screen site moments on the
   scan and the CTA. A single backdrop for 90 s reads as monotone, even when it's clean.
+
+## A storyline track instead of pop-ups
+
+Reviewers reject a body where the speaker's face fills the frame for a minute with small cards
+blinking on and off over it ("flickering", "popping up all the time"). Build the body as a
+**storyline**: one track of beats in output seconds, each beat either the speaker, a
+full-screen generated clip, or a full-screen animated scene, timed to the words.
+
+- Walk the viewer through the script's own story: search → not in the top 3 → no calls → why →
+  what we fix → the offer. Each beat holds for 2–6 s; no beat flashes for under a second.
+- The speaker appears for a few anchor lines (the turn, the promise, the offer), ideally
+  20–30% of the body. Track the face share per piece, and break any face run over ~15 s with
+  a beat.
+- Every generated clip shows **the buyer's world**. When the ad sells to business owners,
+  that means operators: owner at his shop desk, tech in the van, dispatch office, the
+  business phone ringing. It does not mean a homeowner on the couch or under the sink. Audit
+  every clip's frames against the target market before the render, not after the reviewer
+  notices.
+- Trade or vertical variants put the trade into everything visible: the typed search, the
+  hook graphic before it, and the clips. A plumbing-only shot (a sink leak) inside an HVAC
+  version is a visible error.
+- A long title in a fixed-width scene can wrap to three lines and hide behind the next
+  element. Check every variant's title frame, set `text-wrap: balance`, and shorten the
+  title when it still wraps. Scene caches keyed on parameters but not on the template must
+  be cleared whenever the template changes.
+- Re-rendering a 70 s body to fix one 5 s beat costs ~40 min. Re-render only the changed
+  frame ranges and copy every other frame from the previous file; the edit, audio and
+  frame count stay identical.
+
+## Handheld (phone-camera) variants
+
+- Multi-camera sessions export as a side-by-side grid (e.g. two 1920×2160 panels in a 4K
+  frame). Crop the panel you need, and find the face per take, since a side camera often
+  frames the face at its panel edge, where a 9:16 crop clips it. A small punch-in (~1.1×)
+  on the phone camera reads as natural handheld coverage. Reviewers call 1.25× and up "too
+  zoomed in".
+- A single-phone recording is already 9:16. Use the full frame; don't crop for safety.
+- Pair handheld bodies with native-style text: white rounded boxes, black text, over the
+  live picture, not the studio title style.
+- Per-trade openers ("Search <trade> near me and look at the map", read once per trade) are
+  separate short pieces joined to one shared body rendered once. Join at a beat boundary,
+  so the cut lands on a scene change.
+
+## Transcription and waiting in the background
+
+- Transcribe only the ranges you need (whisper on ranges, not whole 20-minute files) when
+  CPU is shared with renders. Re-transcribe a snippet on its own when whisper's timings in a
+  region turn to garbage. It drops or smears words after a long pause.
+- Wait on **process IDs**, never on `pgrep -f "<command text>"`. A waiter's own command line
+  contains that text, so it matches itself and waits forever.
+- Headless-browser scene renders fail transiently under load. Retry a scene twice before
+  failing the piece.

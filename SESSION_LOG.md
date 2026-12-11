@@ -728,3 +728,12 @@ publication step.
 - The only CTA take ended on the dead offer, so v3 ended on a truncated "Tap below". Replaced it with a complete CTA sentence from another take that matches the current funnel.
 - Running two renders in parallel cost about 6× in speed (thread contention), and one batch hit the background time limit. Pieces now render sequentially.
 - Skill touched: video-edit-pipeline (references/script-bank-ads.md: new section on reading off a script).
+
+## 2026-12-10/11 — Batch 2: storyline bodies, operator-only B-roll, trade and handheld versions
+
+- Reviewer feedback on batch 1: too much of the speaker's face, and small pop-ups "flickering" on and off. Bodies were rebuilt as a storyline track (search → not in the top 3 → no calls → why → fix → offer) of full-screen generated clips and animated scenes timed to the words. The face now carries only a few anchor lines.
+- The reviewer flagged clips that read as consumers (homeowner under the sink, couple on the couch, thumb scrolling at home). The ad sells to business owners. Generated operator replacements (owner in his shop, tech in the van, dispatch office, business phone) and swapped them everywhere. Lesson: audit every clip against the target market before rendering.
+- Trade variants: one phone-camera opener per trade plus one shared body; studio trade openers spliced into the existing body at a scene boundary. Caught and fixed a plumbing-only shot and a plumber search in the hook of non-plumbing versions.
+- Handheld variants came from a multi-camera grid export and a single-phone export. The reviewer found a 1.25× punch-in too tight; 1.1× on the phone camera is the default now.
+- Process fixes: patch re-render of changed frame ranges only; wait on PIDs, not `pgrep -f` text (a waiter matched itself and hung); retry headless scene renders; loudnorm ceiling -2.0 dBTP so the AAC file lands under -1.5.
+- Skill touched: video-edit-pipeline (references/script-bank-ads.md: storyline track, handheld variants, transcription and waiting; loudness ceiling).
