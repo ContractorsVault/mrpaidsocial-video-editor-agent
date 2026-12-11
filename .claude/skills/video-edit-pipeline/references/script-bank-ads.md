@@ -49,7 +49,7 @@ starts and "all right, 53 again" between lines. The deliverable is one finished 
    3-grams; fillers; inter-word gaps; and **non-word energy**, meaning loud 20 ms frames no
    word covers (throat clears, restarts bleeding in). Map each flag back to its source second
    before judging it. A flag that touches the previous word's end is *usually* that word's
-   tail, but listen before dismissing it. **Scan every piece's first and last ~0.8 s
+   tail, but listen before dismissing it. **Scan the first and last ~0.8 s of every clip (each splice, not just each piece)
    separately:** a burst followed by silence before the first word is a throat clear or breath
    the range start swept in. Pin the start just after it. A throat clear in a shared body
    repeats in every ad built on that body, so reviewers find it fast.

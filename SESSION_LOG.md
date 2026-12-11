@@ -752,3 +752,4 @@ publication step.
 - Delivered HEVC social exports (2-pass, ~6.7 MB, hvc1, faststart) into a test-first folder and a next-wave folder.
 - Lesson (in the skill): scan piece edges separately for burst + silence; never dismiss a non-word flag without listening.
 - Skill touched: video-edit-pipeline (references/script-bank-ads.md).
+- Same day: a false start ("G—Google's") at an internal splice in a shared body. It was found by scanning every clip edge for burst → silence → speech. Pinned the start and rebuilt the 15 ads on that body.
