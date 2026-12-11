@@ -39,6 +39,30 @@ starts and "all right, 53 again" between lines. The deliverable is one finished 
    results promise, a cost-saving claim). Removing a phrase mid-sentence is fine if the
    sweep shows a clean boundary.
 
+6. **A filler-word prompt is a double-edged ear.** Prompting whisper with "Um, uh, so, so…"
+   makes it write fillers and stutters, but it also merges a false start and its retake into
+   one phrase ("implement our complete… implement our complete inbound" read as a single
+   take), so a duplicated clause hides inside one kept range. Transcribe each source twice
+   (with and without the prompt) and diff them. Never run the prompt on a short clip: it
+   loops ("so, so, so…").
+7. **Run the listening pass on every piece, flagging:** repeated words (DUP); repeated
+   3-grams; fillers; inter-word gaps; and **non-word energy**, meaning loud 20 ms frames no
+   word covers (throat clears, restarts bleeding in). Map each flag back to its source second
+   before judging it. A flag that touches the previous word's end is that word's tail, not a
+   noise.
+8. **Tighten splices on true silence, not word gaps.** Cut only where at least 120 ms sits
+   well below speech level. A shallow dip inside a word ("Un|fortunately" became "Matt,
+   fortunately") is not a pause. Then run one join pass over the whole piece: drop near-silent
+   slivers under 0.3 s, and cap trail + lead silence at every splice (~0.24 s). After a
+   tightening change, diff the piece's words against the previous build to prove nothing
+   was dropped.
+9. Snapping a range edge to "the loud energy nearby" can re-include the very word the edge
+   was moved to exclude (a trailing "unfortunately" after "it's gone"). Pin edges that were
+   placed to drop a word.
+10. When two sentences of one take run together in a breath ("…kickoff call so we can get
+    access"), look for another take where the sentence ends on a full stop. Splice that
+    sentence in, and cover the take change with an angle switch, not a hard mid-breath cut.
+
 This is how the edit "hears". Say so to the user: the transcript, the envelope and the
 re-transcription find stumbles, repeats and dead air. Delivery tone is the gap; an L3 watch
 and listen pass (video-qa, needs `GEMINI_API_KEY`) narrows it.
@@ -187,6 +211,13 @@ full-screen generated clip, or a full-screen animated scene, timed to the words.
 - The speaker appears for a few anchor lines (the turn, the promise, the offer), ideally
   20–30% of the body. Track the face share per piece, and break any face run over ~15 s with
   a beat.
+- **Generated video clips can cheapen the ad.** A reviewer who wants "clean and high
+  production" may read a run of AI clips as "lower quality AI generated", and one physically
+  impossible shot (a dashboard running through the middle of a truck cab) sinks credibility.
+  Prefer the speaker on camera with a short title box, animated graphics, and text-model
+  stills. Keep a generated clip only when it is physically plausible frame by frame. When a
+  clip is removed, check what it was hiding: a look-down under it now shows. Fill that beat
+  with a full-screen text card, not the face.
 - Every generated clip shows **the buyer's world**. When the ad sells to business owners,
   that means operators: owner at his shop desk, tech in the van, dispatch office, the
   business phone ringing. It does not mean a homeowner on the couch or under the sink. Audit
@@ -201,8 +232,8 @@ full-screen generated clip, or a full-screen animated scene, timed to the words.
   with a text-capable image model (Nano Banana class, ~$0.07 per 2K image). Put the exact
   strings in quotes in the prompt and tailor them to each trade ("Furnace replacement" for
   HVAC, "Termite inspection" for pest). Then animate the still yourself: a slow eased
-  push-in toward the screen, plus two short low-amplitude shakes for a buzzing phone. Don't
-  use image-to-video, which re-warps the text. Read every screen in a contact sheet before
+  push-in toward the screen. Don't add a buzz shake: reviewers read it as a jittery,
+  broken picture. Don't use image-to-video, which re-warps the text. Read every screen in a contact sheet before
   wiring the clips in.
 - A long title in a fixed-width scene can wrap to three lines and hide behind the next
   element. Check every variant's title frame, set `text-wrap: balance`, and shorten the
@@ -225,6 +256,17 @@ full-screen generated clip, or a full-screen animated scene, timed to the words.
 - Per-trade openers ("Search <trade> near me and look at the map", read once per trade) are
   separate short pieces joined to one shared body rendered once. Join at a beat boundary,
   so the cut lands on a scene change.
+
+- **"It sounds like it was recorded through my phone" is usually recording-time
+  processing, not the encode.** Measure it before promising a fix. A noise floor near
+  −72 dB between words (heavy suppression) and almost nothing above 12 kHz means voice
+  isolation or noise reduction ran during recording. A lossless export from the recording
+  platform has the same spectrum. Tell the speaker what to change for the next shoot: the
+  phone's mic mode set to Standard, not Voice Isolation; the lav selected as input in the
+  recording app; and the app's noise reduction off. In post, apply only a gentle polish: an
+  80 Hz high-pass, +2 dB around 4.5 kHz, a +2.5 dB shelf from 10 kHz, and a pink room-tone
+  bed under the mix, so pauses sit near −64 dBFS instead of dead digital silence. Then
+  loudness-normalise.
 
 ## Transcription and waiting in the background
 

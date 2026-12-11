@@ -738,3 +738,11 @@ publication step.
 - Process fixes: patch re-render of changed frame ranges only; wait on PIDs, not `pgrep -f` text (a waiter matched itself and hung); retry headless scene renders; loudnorm ceiling -2.0 dBTP so the AAC file lands under -1.5.
 - Skill touched: video-edit-pipeline (references/script-bank-ads.md: storyline track, handheld variants, transcription and waiting; loudness ceiling).
 - Follow-up: the reviewer read the ringing-phone clip's screen as "Chinese". A video model had invented the glyphs. Rebuilt the shot from text-capable image-model stills: one per trade, each reading "New lead" plus a trade-specific job. Animated each with a push-in and buzz shake, and patched just those frames (and the trade's map beat) into every body. Lesson added to the storyline section.
+- v2 round on the same batch, after the reviewer's notes. They heard restarts, repeats, a throat clear, "so … so", gaps, a CTA join that "didn't make sense", a body line repeated by the CTA, and an ad with two hooks. They also saw a jittery phone shot and an impossible truck-cab clip, and found the AI B-roll "lower quality". Fixes:
+  - A listening pass over every piece: verbatim and prompted transcripts diffed, plus flags for non-word energy, repeats and gaps. It found two duplicate clauses the prompted transcript had merged into one take.
+  - Splices tightened on true silence, with a join pass that caps splice silence near 0.24 s.
+  - Every generated video clip removed: the speaker with a title box, or a full-screen text card where a look-down showed underneath. Ring-phone stills kept, with no shake.
+  - CTA rebuilt from a take that ends on a full stop.
+  - Gentle audio polish plus a room-tone bed, after diagnosing the "phone-like" sound as recording-time noise suppression.
+  - All 34 rebuilt and verified (durations, −14.1 to −14.8 LUFS, TP ≤ −1.4).
+  - Skill touched: video-edit-pipeline (references/script-bank-ads.md).
