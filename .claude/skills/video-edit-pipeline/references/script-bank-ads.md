@@ -195,6 +195,15 @@ full-screen generated clip, or a full-screen animated scene, timed to the words.
 - Trade or vertical variants put the trade into everything visible: the typed search, the
   hook graphic before it, and the clips. A plumbing-only shot (a sink leak) inside an HVAC
   version is a visible error.
+- **Video models cannot write on-screen text.** A generated phone, laptop or sign shows
+  glyph soup that reviewers read as "some foreign language". When a screen's words matter
+  (an incoming "New lead" call, a dashboard, a search result), generate the shot as a still
+  with a text-capable image model (Nano Banana class, ~$0.07 per 2K image). Put the exact
+  strings in quotes in the prompt and tailor them to each trade ("Furnace replacement" for
+  HVAC, "Termite inspection" for pest). Then animate the still yourself: a slow eased
+  push-in toward the screen, plus two short low-amplitude shakes for a buzzing phone. Don't
+  use image-to-video, which re-warps the text. Read every screen in a contact sheet before
+  wiring the clips in.
 - A long title in a fixed-width scene can wrap to three lines and hide behind the next
   element. Check every variant's title frame, set `text-wrap: balance`, and shorten the
   title when it still wraps. Scene caches keyed on parameters but not on the template must

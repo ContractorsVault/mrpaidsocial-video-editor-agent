@@ -737,3 +737,4 @@ publication step.
 - Handheld variants came from a multi-camera grid export and a single-phone export. The reviewer found a 1.25× punch-in too tight; 1.1× on the phone camera is the default now.
 - Process fixes: patch re-render of changed frame ranges only; wait on PIDs, not `pgrep -f` text (a waiter matched itself and hung); retry headless scene renders; loudnorm ceiling -2.0 dBTP so the AAC file lands under -1.5.
 - Skill touched: video-edit-pipeline (references/script-bank-ads.md: storyline track, handheld variants, transcription and waiting; loudness ceiling).
+- Follow-up: the reviewer read the ringing-phone clip's screen as "Chinese". A video model had invented the glyphs. Rebuilt the shot from text-capable image-model stills: one per trade, each reading "New lead" plus a trade-specific job. Animated each with a push-in and buzz shake, and patched just those frames (and the trade's map beat) into every body. Lesson added to the storyline section.
