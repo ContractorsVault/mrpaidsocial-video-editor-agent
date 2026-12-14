@@ -753,3 +753,9 @@ publication step.
 - Lesson (in the skill): scan piece edges separately for burst + silence; never dismiss a non-word flag without listening.
 - Skill touched: video-edit-pipeline (references/script-bank-ads.md).
 - Same day: a false start ("G—Google's") at an internal splice in a shared body. It was found by scanning every clip edge for burst → silence → speech. Pinned the start and rebuilt the 15 ads on that body.
+
+### 2026-12-14 — widescreen confirmation-page video stack
+- Cut one long 16:9 talking-head recording into five topic videos (1920×1080) for a booking-confirmation page. Each opens on a 1 s designed cover still that doubles as the poster, then a lower-third topic tag. Alternate cuts get an 8% punch-in to hide jump cuts. Pauses over 0.75 s are shrunk to 0.45 s. Room tone, two-pass loudnorm to −16 LUFS.
+- Removed on the reviewer's call: a pricing line (no price on a confirmation page), an outcome promise inside the trial window, and a misspoken contact address, which was replaced by an on-screen card with the correct one.
+- Process: a single filter graph with many `trim` branches on one long 1080p input was OOM-killed twice. Encoding each kept range to its own intermediate file (`-ss`/`-t`), then joining them with the concat demuxer, fixed it.
+- Delivery: masters too large for the Drive connector went to the Riverside media library. Cover stills went to Drive.
