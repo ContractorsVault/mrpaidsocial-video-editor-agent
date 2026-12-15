@@ -766,3 +766,9 @@ publication step.
 - Lessons: author pop-up timings in SOURCE time and map them through the keep-list, so re-cutting never shifts graphics; a card whose line spans a cut must be held to the next kept beat or it flashes for under a second; position a matted cover cutout from the alpha bounding box, not a fixed offset, or caps and hair get cropped; ResNet50 mattes clearly beat MobileNetV3 on edges at ~1.5x the time.
 - Ops: heavy renders strictly sequential (parallel runs were OOM-killed); a container restart kills in-flight renders, so batch scripts must skip finished outputs and the build scripts should be saved somewhere durable before the session ends.
 - Usage: long single sessions cost far more per action (every turn re-reads the context); start a fresh session per project and batch uploads.
+
+## 2026-12-15 — widescreen pre-frame revision: restarts, gaps, endings
+- Reviewer flagged throat-clears, gaps, and "start, stop, reset" restarts that a silence-only cut left in. Recut by word timings (two whisper passes, one prompted to keep fillers verbatim), plus explicit restart cuts. Verified by re-transcribing the *cut* audio: a different pass from the cutter, which reads every join.
+- Segment heads clipped word onsets ("So" became "Oh"). Extend each pad by energy, but never across a neighbouring word.
+- "Ends a little short": every cut stopped on the last syllable (0.06–1 s tail). Fix: a ~1.5 s hold made of the word's decay (only the first 0.25 s of source; later source audio held breaths and the next line), room tone matched to the body's *end* level (not its median), a held last frame, and a 0.6 s fade. Keep any end card on screen through the hold.
+- Mono decode → stereo duplicate raised loudness 1.5 LU. Re-measure LUFS after any audio rebuild.
